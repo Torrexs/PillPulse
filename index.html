@@ -86,25 +86,76 @@
 
   </section>
 
-  <section id="circuit-diagram">
-    <h2>Circuit Diagram:</h2>
-    <p>The ultrasonic sensor measures distance; the Arduino activates LEDs and the buzzer according to distance
-      thresholds.</p>
-    <img src="collision-warning-system-Arduino.jpg" alt="Arduino collision warning system">
-  </section>
+ <section id="circuit-diagram">
+    <h2>Circuit Diagram</h2>
+    <p>The Arduino Uno controls the motor, LCD countdown display, LED, and buzzer to alert the user and dispense medication on schedule.</p>
+    <img src="circuit diagram.png" alt="Arduino automatic pill dispenser circuit diagram with LCD screen, motor, LED, and buzzer">
+    <img src="circuit diagram 2.png" alt="Arduino automatic pill dispenser circuit diagram with LCD screen, motor, LED, and buzzer">
+</section>
+
 
   <section id="environment">
-    <h2>Environmental Impact Assessment</h2>
-    <ul>
-      <li><strong>Materials:</strong> The Arduino Uno is RoHS and WEEE compliant, limiting hazardous substances.
-      </li>
-      <li><strong>Energy Efficiency:</strong> The circuit draws minimal power (~50 mA at 5V), ideal for USB or
-        solar power.</li>
-      <li><strong>Reusability:</strong> All components are modular and reusable, reducing electronic waste.</li>
-      <li><strong>Packaging & Shipping:</strong> Ordering all components from a single supplier helps minimize
-        carbon footprint.</li>
-    </ul>
-  </section>
+  <h2>Environmental Impact Assessment</h2>
+ 
+  <h3>Comparative Analysis of Technologies</h3>
+  <h4>Servo Motor vs. Stepper Motor</h4>
+  <p>
+    Our Arduino-based automatic pill dispenser can use either a servo motor or a stepper motor to release medication at scheduled times. Both technologies differ in accuracy, cost, energy consumption, and complexity.
+  </p>
+
+  <h3>Technology Comparison</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Criteria</th>
+        <th>Servo Motor</th>
+        <th>Stepper Motor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Advantages</td>
+        <td>Affordable, compact, and easy to control with Arduino.</td>
+        <td>Precise rotation and suitable for multiple compartments.</td>
+      </tr>
+      <tr>
+        <td>Disadvantages</td>
+        <td>Limited rotation range and torque in common hobby models.</td>
+        <td>More complex control and requires a motor driver.</td>
+      </tr>
+      <tr>
+        <td>Energy Consumption</td>
+        <td>Potentially low when used intermittently.</td>
+        <td>May consume more power when holding position.</td>
+      </tr>
+      <tr>
+        <td>Sustainability</td>
+        <td>Fewer components may reduce material use and electronic waste.</td>
+        <td>Additional electronics and power consumption may increase environmental impact.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Sustainability Evaluation</h3>
+  <h4>Servo Motor</h4>
+  <p>
+    Servo motors are compact, affordable, and suitable for intermittent operation. Fewer components may reduce material consumption and electronic waste. However, durability must be considered to avoid frequent replacement.
+  </p>
+
+  <h4>Stepper Motor</h4>
+  <p>
+    Stepper motors provide precise positioning but require additional driver circuitry and may consume more electricity. Energy-saving control methods can improve their sustainability.
+  </p>
+
+  <h3>Final Design Recommendation</h3>
+  <p>
+    A servo motor is preferred for our current prototype due to its low cost, simple Arduino integration, and potentially lower energy consumption.
+  </p>
+  <p>
+    However, a stepper motor may be considered if future testing shows that more precise rotation is required. Repeated testing will be necessary to evaluate dispensing accuracy and reliability.
+  </p>
+</section>
+
 
   <section id="bom">
     <h2>Bill of Materials (BoM)</h2>
