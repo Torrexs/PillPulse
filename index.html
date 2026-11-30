@@ -84,14 +84,16 @@
 
   <p>Medication dispensing reliability is the primary anticipated challenge. Pills may become stuck, multiple pills may be released at once, or the servo motor may fail to align correctly with the selected compartment, resulting in incorrect dosing. To mitigate this, the dispenser design will be tested with different pill sizes, and the servo motor will be carefully calibrated through repeated testing to ensure accurate and consistent operation.</p>
 
-  </section>
-
- <section id="circuit-diagram">
-    <h2>Circuit Diagram</h2>
-    <p>The Arduino Uno controls the motor, LCD countdown display, LED, and buzzer to alert the user and dispense medication on schedule.</p>
-    <img src="circuit diagram.png" alt="Arduino automatic pill dispenser circuit diagram with LCD screen, motor, LED, and buzzer">
-    <img src="circuit diagram 2.png" alt="Arduino automatic pill dispenser circuit diagram with LCD screen, motor, LED, and buzzer">
+<section id="circuit-diagram">
+  <h2>Circuit Diagram</h2>
+  <p>The Arduino Uno controls the motor, LCD countdown display, LED, and buzzer to alert the user and dispense medication on schedule.</p>
+  
+  <div style="display: flex; gap: 16px; align-items: flex-start;">
+    <img src="circuit diagram.png" alt="Arduino automatic pill dispenser circuit diagram with LCD screen, motor, LED, and buzzer" style="width: 49%; height: auto;">
+    <img src="circuit diagram 2.png" alt="Arduino automatic pill dispenser circuit diagram with keypad" style="width: 49%; height: auto;">
+  </div>
 </section>
+
 
 
   <section id="environment">
@@ -157,79 +159,133 @@
 </section>
 
 
-  <section id="bom">
-    <h2>Bill of Materials (BoM)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Qty</th>
-          <th>Unit Price</th>
-          <th>Subtotal</th>
-          <th>Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Arduino Uno Rev3</td>
-          <td>1</td>
-          <td>$27.60</td>
-          <td>$27.60</td>
-          <td><a href="https://store-usa.arduino.cc/products/arduino-uno-rev3">Arduino Store</a></td>
-        </tr>
-        <tr>
-          <td>HC-SR04 Ultrasonic Sensor</td>
-          <td>1</td>
-          <td>$3.95</td>
-          <td>$3.95</td>
-          <td><a href="https://www.adafruit.com/product/3942">Adafruit</a></td>
-        </tr>
-        <tr>
-          <td>Passive Buzzer</td>
-          <td>1</td>
-          <td>$0.95</td>
-          <td>$0.95</td>
-          <td><a href="https://www.sparkfun.com/passive-buzzer-module.html">SparkFun</a></td>
-        </tr>
-        <tr>
-          <td>LEDs (Red, Yellow, Green)</td>
-          <td>3</td>
-          <td>$0.20</td>
-          <td>$0.60</td>
-          <td>Adafruit</td>
-        </tr>
-        <tr>
-          <td>220 Ω Resistors</td>
-          <td>3</td>
-          <td>$0.03</td>
-          <td>$0.09</td>
-          <td>Adafruit</td>
-        </tr>
-        <tr>
-          <td>Breadboard</td>
-          <td>1</td>
-          <td>$4.95</td>
-          <td>$4.95</td>
-          <td><a href="https://www.adafruit.com/product/64">Adafruit</a></td>
-        </tr>
-        <tr>
-          <td>Jumper Wires</td>
-          <td>1 set</td>
-          <td>$3.50</td>
-          <td>$3.50</td>
-          <td><a href="https://www.sparkfun.com/jumper-wires-standard-7-m-m-30-awg-30-pack.html">SparkFun</a>
-          </td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <td colspan="3">Estimated Total</td>
-          <td>$41.64</td>
-          <td>—</td>
-        </tr>
-      </tfoot>
-    </table>
-  </section>
+<section id="bom">
+  <h2>Bill of Materials (BoM) — Pill Pulse Automated Dispenser</h2>
+  <p>The Bill of Materials outlines the key electronic components, structural items, and cost estimates for the Pill Pulse Automated Dispenser, utilizing a mix of school kit items and local suppliers like <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a>, <a href="https://dollarama.com" target="_blank" rel="noopener noreferrer">Dollarama</a>, and <a href="https://homedepot.ca" target="_blank" rel="noopener noreferrer">Home Depot Canada</a>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Part Name</th>
+        <th>Qty</th>
+        <th>Technical Details &amp; Specifications</th>
+        <th>Where to Buy (Primary &amp; Backup)</th>
+        <th>Real Unit Price (CAD)</th>
+        <th>Total (CAD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Microcontroller Board</td>
+        <td>1</td>
+        <td>Arduino Uno Rev3 (or Smraza R3): ATmega328P MCU, 16 MHz clock, 5V operating voltage, 14 Digital I/O pins (6 PWM), 6 Analog inputs, 32 KB Flash.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a> or <a href="https://pishop.ca" target="_blank" rel="noopener noreferrer">PiShop.ca</a></td>
+        <td>$35.99 (Kit: $0.00)</td>
+        <td>$35.99</td>
+      </tr>
+      <tr>
+        <td>Stepper Motor</td>
+        <td>1</td>
+        <td>28BYJ-48 Unipolar Stepper Motor: 5V DC, 4-phase, 5-wire, 1/64 gear reduction ratio (~2048 steps/rev), driven via ULN2003APG or replaceable with a backup Servo Motor.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://x2robotics.ca" target="_blank" rel="noopener noreferrer">X2 Robotics</a> or <a href="https://voltatek.ca" target="_blank" rel="noopener noreferrer">Voltatek</a> — Backup: Kit Servo Motor</td>
+        <td>$2.99 (Kit: $0.00)</td>
+        <td>$2.99</td>
+      </tr>
+      <tr>
+        <td>ULN2003APG Driver IC / Board</td>
+        <td>1</td>
+        <td>ULN2003APG High-Voltage, High-Current Darlington Transistor Array: 7 NPN Darlington pairs, 50V / 500mA per channel, built-in flyback clamp diodes for inductive loads, 4-LED phase indicators, and 5-pin JST stepper header.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://x2robotics.ca" target="_blank" rel="noopener noreferrer">X2 Robotics</a> or <a href="https://universal-solder.ca" target="_blank" rel="noopener noreferrer">Universal-Solder</a></td>
+        <td>$2.50 (Kit: $0.00)</td>
+        <td>$2.50</td>
+      </tr>
+      <tr>
+        <td>16x2 LCD Display</td>
+        <td>1</td>
+        <td>LCD1602 Character Module: 16 columns &times; 2 rows, 5V DC, HD44780-compatible controller, blue/green LED backlight, 80&times;36&times;14 mm, 16-pin header.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a> or <a href="https://universal-solder.ca" target="_blank" rel="noopener noreferrer">Universal-Solder</a></td>
+        <td>$8.99 (Kit: $0.00)</td>
+        <td>$8.99</td>
+      </tr>
+      <tr>
+        <td>4x4 Matrix Keypad</td>
+        <td>1</td>
+        <td>16-Key Membrane Switch Keypad: 4&times;4 matrix layout (0–9, A–D, *, #), 8-pin female ribbon connector, adhesive backing, max 35V / 100mA rating.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://bc-robotics.com" target="_blank" rel="noopener noreferrer">BC Robotics</a> or <a href="https://x2robotics.ca" target="_blank" rel="noopener noreferrer">X2 Robotics</a> — Backup: Kit IR Remote + Receiver</td>
+        <td>$2.00 (Kit: $0.00)</td>
+        <td>$2.00</td>
+      </tr>
+      <tr>
+        <td>Active Buzzer</td>
+        <td>1</td>
+        <td>5V Active Piezo Buzzer: 3.5V–5.5V DC operating voltage, &lt;25mA current, built-in 2 kHz oscillator, 12 mm diameter, breadboard-friendly 2-pin housing.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a> or <a href="https://bc-robotics.com" target="_blank" rel="noopener noreferrer">BC Robotics</a></td>
+        <td>$1.99 (Kit: $0.00)</td>
+        <td>$1.99</td>
+      </tr>
+      <tr>
+        <td>Status LED (Red)</td>
+        <td>1</td>
+        <td>5mm Standard Red Diffused/Clear LED: 1.8V–2.2V forward voltage, ~620–630 nm peak wavelength, 20mA max forward current, through-hole 2-pin radial package.</td>
+        <td>Primary: School Kit<br>Buy/Backup: <a href="https://x2robotics.ca" target="_blank" rel="noopener noreferrer">X2 Robotics</a> or <a href="https://pishop.ca" target="_blank" rel="noopener noreferrer">PiShop.ca</a></td>
+        <td>$0.25 (Kit: $0.00)</td>
+        <td>$0.25</td>
+      </tr>
+      <tr>
+        <td>Jumper Wires &amp; Mini Breadboards</td>
+        <td>1 wire set + 3 mini breadboards</td>
+        <td>65-Piece Jumper Wire Kit (24 AWG male-to-male &amp; male-to-female Dupont wires, 11–25 cm) + 3&times; Mini Solderless Breadboards (170 tie points each, modular snap-together design with self-adhesive backing, ~47&times;36.5&times;10 mm).</td>
+        <td>Primary: School Kit (Wires) + <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a><br>Backup: <a href="https://x2robotics.ca" target="_blank" rel="noopener noreferrer">X2 Robotics</a> or <a href="https://universal-solder.ca" target="_blank" rel="noopener noreferrer">Universal-Solder</a></td>
+        <td>$2.99 per mini breadboard (Wires in Kit: $0.00)</td>
+        <td>$8.97 (for 3 mini breadboards)</td>
+      </tr>
+      <tr>
+        <td>9V Battery (Power Supply)</td>
+        <td>1</td>
+        <td>Powerfulcell Extra Heavy Duty 1604D 6F22 9V Battery: 9.0V nominal voltage, Zinc-Manganese Dioxide (carbon-zinc) chemistry, rectangular 6F22/1604D form factor (~48 &times; 26 &times; 17 mm), snap terminals, non-rechargeable.</td>
+        <td>Primary: <a href="https://dollarama.com" target="_blank" rel="noopener noreferrer">Dollarama</a><br>Backup: <a href="https://canadiantire.ca" target="_blank" rel="noopener noreferrer">Canadian Tire</a> or <a href="https://amazon.ca" target="_blank" rel="noopener noreferrer">Amazon.ca</a></td>
+        <td>$2.50</td>
+        <td>$2.50</td>
+      </tr>
+      <tr>
+        <td>Structural &amp; Assembly Materials</td>
+        <td>1 set</td>
+        <td>Cardboard, Silicone Adhesive, and Wooden Sticks: Corrugated cardboard sheets for enclosure/chute framing, hot-melt silicone glue sticks for bonding/fastening, and wooden craft/dowel sticks for mechanical shaft and structural reinforcement.</td>
+        <td>Primary: <a href="https://dollarama.com" target="_blank" rel="noopener noreferrer">Dollarama</a><br>Backup: <a href="https://homedepot.ca" target="_blank" rel="noopener noreferrer">Home Depot Canada</a></td>
+        <td>$4.50 (~$1.50 per item)</td>
+        <td>$4.50</td>
+      </tr>
+      <tr>
+        <td>Resistances 220 &Omega;</td>
+        <td>2</td>
+        <td>Value: 220 &Omega;<br>Power Rating: 0.25 W (1/4 W)<br>Tolerance: &plusmn;5% (4-band: Red-Red-Brown-Gold) or &plusmn;1% (5-band: Red-Red-Black-Black-Brown)<br>Type: Axial Through-Hole (Carbon or Metal Film)</td>
+        <td>Primary: <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a> (Sold as 5-pack for $0.99)<br>Backup: <a href="https://sayal.com" target="_blank" rel="noopener noreferrer">Sayal Electronics</a> (Sold as 10-pack for $2.95)</td>
+        <td>$0.20 (based on $0.99 / 5-pack)</td>
+        <td>$0.40 (or $0.99 min. pack purchase)</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="5"><strong>TOTAL</strong></td>
+        <td><strong>$71.08 CAD</strong> (or <strong>$71.67 CAD</strong> with 5-pack resistors)</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <h3>Connection &amp; Setup Notes</h3>
+  <ul>
+  <li><strong>ULN2003APG &amp; Stepper Motor Wiring:</strong> Plug the 5-pin JST connector of the 28BYJ-48 stepper motor directly into the ULN2003APG driver board (or connect the motor driver's control input pin to Arduino digital pin <strong>D10</strong>, <code>MOTOR_PIN</code>, so a <code>HIGH</code> signal activates rotation for 1,000 ms). Connect the driver's <strong>+5V and GND</strong> pins to the regulated 5V and GND rails on the mini breadboard.</li>
+  <li><strong>Servo Motor Backup Connection:</strong> If switching from the stepper assembly to the backup Servo Motor, bypass the ULN2003APG driver (since servos have built-in control electronics). Connect the servo's <strong>Signal (Orange/Yellow)</strong> wire directly to PWM-capable Arduino digital pin <strong>D10</strong> (<code>MOTOR_PIN</code>), <strong>VCC (Red)</strong> to the 5V rail, and <strong>GND (Brown/Black)</strong> to common ground.</li>
+  <li><strong>Power Distribution (9V Battery):</strong> Connect the Powerfulcell 9V battery to the Arduino Uno's <strong>VIN</strong> and <strong>GND</strong> pins (or barrel jack) so the onboard voltage regulator safely steps down 9V to 5V for the microcontroller, LCD, and motor rails.</li>
+  <li><strong>User Interface &amp; Alerts (LCD, LED, Buzzer &amp; Keypad):</strong> Wire the 16&times;2 LCD in 4-bit mode to Arduino digital pins <strong>D12 (RS), D11 (E), D5 (D4), D4 (D5), D3 (D6), and D2 (D7)</strong> (with a 220 &Omega; resistor protecting the backlight). Connect the Red Status LED in series with the second <strong>220 &Omega; resistor</strong> to digital pin <strong>D13</strong> (<code>LED_PIN</code>), and connect the Buzzer to digital pin <strong>D9</strong> (<code>BUZZER_PIN</code>) for the 1,000 Hz alert tone when the countdown hits zero. <em>(Optional: Reserve remaining pins <strong>D6–D8</strong> and <strong>A0–A5</strong> for expanding with the 4&times;4 matrix keypad.)</em></li>
+  <li><strong>Mechanical Assembly:</strong> Snap or mount the three 170-point mini breadboards onto the corrugated cardboard base using their adhesive backing, secure the dispensing chute with hot-melt silicone glue, and couple the wooden dowel shaft to the motor hub to rotate the pill compartments.</li>
+</ul>
+
+
+
+
+</section>
+
 
   <section id="prototype">
     <h2>Prototype</h2>
