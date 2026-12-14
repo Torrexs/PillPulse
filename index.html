@@ -64,26 +64,27 @@
     </ul>
   </section>
 
-  <section id="introduction">
-    <h2>Introduction</h2>
-    <p>This project addresses the widespread problem of medication non-adherence among elderly patients and individuals managing complex chronic conditions. Non-adherence is frequently caused by cognitive impairment, complicated dosing schedules, and physical limitations such as reduced dexterity or hearing loss. These factors lead to missed doses, accidental double-dosing, preventable hospitalizations, and increased burden on caregivers, while also reducing patient independence.</p>
+<section id="introduction">
+  <h2>Introduction</h2>
+  <p>This project addresses the widespread problem of medication non-adherence among elderly patients and individuals managing complex chronic conditions. Non-adherence is frequently caused by cognitive impairment, complicated dosing schedules, and physical limitations such as reduced dexterity or hearing loss. These factors lead to missed doses, accidental double-dosing, preventable hospitalizations, and increased burden on caregivers, while also reducing patient independence.</p>
 
   <p>The project supports United Nations Sustainable Development Goal 3 (Good Health and Well-Being) and aligns with the World Health Organization’s emphasis on improving medication adherence. Medication adherence is defined as the extent to which a person’s medication-taking behavior matches the recommendations agreed upon with a healthcare provider. By reducing non-adherence, the device aims to lower preventable health complications, ease caregiver responsibilities, and support greater independence for users.</p>
 
-  <p>To achieve this, the team is developing a unified, user-friendly automatic pill dispenser prototype based on an Arduino microcontroller. The system uses a real-time clock (RTC) module for accurate scheduling and triggers synchronized audible buzzer alerts and visual LED flashes at the exact time a dose is due. At the scheduled interval, an Arduino-controlled servo motor dispenses a single dose from a custom 3D-printed or wooden storage enclosure, reducing reliance on difficult packaging and helping prevent double-dosing. The prototype also logs compliance data to a real-time web dashboard so caregivers can monitor adherence remotely. This design builds on existing Arduino-based reminder and dispensing projects by combining precise timekeeping, multi-sensory alerts, automated dispensing, and remote monitoring into a single cohesive system.</p>
+  <p>To achieve this, the team developed a unified, user-friendly automatic pill dispenser prototype based on an Arduino Uno microcontroller. The current prototype uses a programmed countdown timer displayed on a 16&times;2 LCD screen to track dosing intervals and triggers synchronized audible buzzer alerts and visual LED flashes at the exact time a dose is due. At zero, an Arduino-controlled 28BYJ-48 stepper motor (driven via a ULN2003APG module) dispenses a single dose from a custom corrugated cardboard and wooden shaft enclosure, reducing reliance on difficult packaging and helping prevent double-dosing. Future iterations of the design will expand on this core architecture by integrating a real-time clock (RTC) module, a 4&times;4 matrix keypad for local user scheduling, and remote caregiver compliance logging.</p>
 
-  <p>The project will be completed over the next month through the following milestones:</p>
+  <p>The project was completed through the following key milestones:</p>
 
   <ul>
-    <li><strong>Precision Scheduling &amp; Automation (RTC &amp; Arduino Code):</strong> Program the Arduino with an RTC module to maintain accurate timekeeping and automatically trigger output signals within 1 second of programmed dose intervals across multiple test cycles.</li>
-    <li><strong>Audible Alert System (Buzzer):</strong> Wire and program a breadboard-mounted buzzer that reliably sounds an alarm immediately upon receiving a scheduled trigger and continues until the dose is dispensed or acknowledged.</li>
-    <li><strong>Visual Alert System (LED):</strong> Configure a breadboard-mounted LED circuit that flashes clearly at the exact moment a dose is due, supporting accessibility for users with hearing impairments.</li>
-    <li><strong>Custom Medication Storage Contraption:</strong> Design and fabricate (or adapt) a dedicated storage enclosure using 3D printing or woodwork that safely holds multiple doses and simplifies loading and access.</li>
-    <li><strong>Automated Dispensing Mechanism (Servo Motor):</strong> Integrate and calibrate a servo motor mechanism (such as a rotating compartment or cylinder) controlled by the Arduino to reliably dispense a single dose.</li>
+    <li><strong>Countdown Scheduling &amp; LCD Interface:</strong> Program the Arduino Uno to manage dosing intervals with a live 16&times;2 LCD countdown display and automatically trigger output signals when the timer reaches zero.</li>
+    <li><strong>Audible Alert System (Buzzer):</strong> Wire and program a breadboard-mounted active piezo buzzer that sounds a 1,000 Hz alarm immediately when a dose is due.</li>
+    <li><strong>Visual Alert System (LED):</strong> Configure a breadboard-mounted red status LED circuit that flashes clearly alongside the buzzer, supporting accessibility for users with hearing impairments.</li>
+    <li><strong>Custom Medication Storage Contraption:</strong> Design and fabricate a dedicated dispensing enclosure using corrugated cardboard and a wooden dowel shaft that safely holds doses and simplifies access.</li>
+    <li><strong>Automated Dispensing Mechanism (Stepper Motor):</strong> Integrate and calibrate a 28BYJ-48 stepper motor with a ULN2003APG driver board controlled by the Arduino to rotate the dispensing mechanism reliably.</li>
   </ul>
 
-  <p>Medication dispensing reliability is the primary anticipated challenge. Pills may become stuck, multiple pills may be released at once, or the servo motor may fail to align correctly with the selected compartment, resulting in incorrect dosing. To mitigate this, the dispenser design will be tested with different pill sizes, and the servo motor will be carefully calibrated through repeated testing to ensure accurate and consistent operation.</p>
+  <p>Medication dispensing reliability was the primary technical challenge. Pills could become stuck, multiple pills could be released at once, or the motor could fail to align accurately with the dispensing chute, resulting in incorrect dosing. To mitigate this, the step count (<code>STEPS_TO_MOVE</code>) of the 28BYJ-48 stepper motor was carefully calibrated through repeated testing to ensure consistent rotational alignment and reliable operation.</p>
 </section>
+
 <section id="circuit-diagram">
   <h2>Circuit Diagram</h2>
   <p>The Arduino Uno controls the motor, LCD countdown display, LED, and buzzer to alert the user and dispense medication on schedule.</p>
@@ -154,16 +155,16 @@
 
   <h3>Final Design Recommendation</h3>
   <p>
-    A servo motor is preferred for our current prototype due to its low cost, simple Arduino integration, and potentially lower energy consumption.
+    While a servo motor offers lower idle power draw and fewer external components, a <strong>28BYJ-48 stepper motor with a ULN2003APG driver</strong> was selected for our final prototype. Testing showed that the stepper motor's 1/64 gear reduction ratio (~2,048 steps per revolution) provides the precise, repeatable rotational positioning needed to align pill compartments accurately without mechanical jamming.
   </p>
   <p>
-    However, a stepper motor may be considered if future testing shows that more precise rotation is required. Repeated testing will be necessary to evaluate dispensing accuracy and reliability.
+    To mitigate the higher energy consumption of stepper motors, the Arduino control code de-energizes all four driver coils (<code>IN1&ndash;IN4</code> set to <code>LOW</code>) immediately after each dispensing cycle completes. A servo motor remains documented as a viable low-power alternative for simpler single-compartment designs.
   </p>
 </section>
 
 
 <section id="bom">
-  <h2>Bill of Materials (BoM) — Pill Pulse Automated Dispenser</h2>
+  <h2>Bill of Materials (BoM)</h2>
   <p>The Bill of Materials outlines the key electronic components, structural items, and cost estimates for the Pill Pulse Automated Dispenser, utilizing local suppliers like <a href="https://canadarobotix.com" target="_blank" rel="noopener noreferrer">Canada Robotix</a>, <a href="https://dollarama.com" target="_blank" rel="noopener noreferrer">Dollarama</a>, and <a href="https://homedepot.ca" target="_blank" rel="noopener noreferrer">Home Depot Canada</a>.</p>
 
   <table>
@@ -286,16 +287,15 @@
   </table>
 
   <h3>Connection &amp; Setup Notes</h3>
-  <ul>
-  <li><strong>ULN2003APG &amp; Stepper Motor Wiring:</strong> Plug the 5-pin JST connector of the 28BYJ-48 stepper motor directly into the ULN2003APG driver board (or connect the motor driver's control input pin to Arduino digital pin <strong>D10</strong>, <code>MOTOR_PIN</code>, so a <code>HIGH</code> signal activates rotation for 1,000 ms). Connect the driver's <strong>+5V and GND</strong> pins to the regulated 5V and GND rails on the mini breadboard.</li>
-  <li><strong>Servo Motor Backup Connection:</strong> If switching from the stepper assembly to the backup Servo Motor, bypass the ULN2003APG driver (since servos have built-in control electronics). Connect the servo's <strong>Signal (Orange/Yellow)</strong> wire directly to PWM-capable Arduino digital pin <strong>D10</strong> (<code>MOTOR_PIN</code>), <strong>VCC (Red)</strong> to the 5V rail, and <strong>GND (Brown/Black)</strong> to common ground.</li>
-  <li><strong>Power Distribution (9V Battery):</strong> Connect the Powerfulcell 9V battery to the Arduino Uno's <strong>VIN</strong> and <strong>GND</strong> pins (or barrel jack) so the onboard voltage regulator safely steps down 9V to 5V for the microcontroller, LCD, and motor rails.</li>
-  <li><strong>User Interface &amp; Alerts (LCD, LED, Buzzer &amp; Keypad):</strong> Wire the 16&times;2 LCD in 4-bit mode to Arduino digital pins <strong>D12 (RS), D11 (E), D5 (D4), D4 (D5), D3 (D6), and D2 (D7)</strong> (with a 220 &Omega; resistor protecting the backlight). Connect the Red Status LED in series with the second <strong>220 &Omega; resistor</strong> to digital pin <strong>D13</strong> (<code>LED_PIN</code>), and connect the Buzzer to digital pin <strong>D9</strong> (<code>BUZZER_PIN</code>) for the 1,000 Hz alert tone when the countdown hits zero. <em>(Optional: Reserve remaining pins <strong>D6–D8</strong> and <strong>A0–A5</strong> for expanding with the 4&times;4 matrix keypad.)</em></li>
-  <li><strong>Mechanical Assembly:</strong> Snap or mount the three 170-point mini breadboards onto the corrugated cardboard base using their adhesive backing, secure the dispensing chute with hot-melt silicone glue, and couple the wooden dowel shaft to the motor hub to rotate the pill compartments.</li>
-  <li><strong>NOTE</strong>
-
-  </li>
+<ul>
+  <li><strong>ULN2003APG &amp; Stepper Motor Wiring:</strong> Plug the 5-pin JST connector of the 28BYJ-48 stepper motor directly into the ULN2003APG driver board. Connect the driver board's control inputs IN1, IN2, IN3, and IN4 to Arduino digital pins D6, D7, D8, and D9 respectively (initialized in software via <code>Stepper(2048, 6, 8, 7, 9)</code> to match the motor's step sequence). Connect the driver's +5V and GND pins to the regulated 5V and GND rails on the mini breadboard.</li>
+  <li><strong>Servo Motor Backup Connection:</strong> If switching from the stepper assembly to the backup Servo Motor, bypass the ULN2003APG driver (since servos have built-in control electronics). Connect the servo's Signal (Orange/Yellow) wire directly to a free PWM-capable Arduino digital pin (such as D6 or D9), VCC (Red) to the 5V rail, and GND (Brown/Black) to common ground.</li>
+  <li><strong>Power Distribution (9V Battery):</strong> Connect the Powerfulcell 9V battery to the Arduino Uno's VIN and GND pins (or barrel jack) so the onboard voltage regulator safely steps down 9V to 5V for the microcontroller, LCD, and motor rails.</li>
+  <li><strong>User Interface &amp; Alerts (LCD, LED &amp; Buzzer):</strong> Wire the 16&times;2 LCD in 4-bit mode to Arduino digital pins D12 (RS), D11 (E), D5 (D4), D4 (D5), D3 (D6), and D2 (D7), using a 220 &Omega; resistor to protect the backlight. Connect the Red Status LED in series with the second 220 &Omega; resistor to digital pin D13 (<code>LED_PIN</code>), and connect the Active Buzzer to digital pin D10 (<code>BUZZER_PIN</code>) to generate the 1,000 Hz alert tone when the countdown reaches zero. <em>(Future Expansion: Analog pins A0&ndash;A5 and digital pins D0&ndash;D1 remain available for integrating the 4&times;4 matrix keypad.)</em></li>
+  <li><strong>Mechanical Assembly:</strong> Mount the three 170-point mini breadboards onto the corrugated cardboard base using their self-adhesive backing, secure the dispensing chute with hot-melt silicone glue, and couple the wooden dowel shaft to the motor hub to rotate the pill compartments.</li>
 </ul>
+
+
 
 
 
@@ -306,12 +306,12 @@
   <section id="prototype">
     <h2>Prototype</h2>
     <p>The following image shows the assembled prototype on a breadboard.</p>
-    <img  id="prototypeImage" src="prototype.jpg" alt="Collision warning system prototype">
+    <img  id="prototypeImage" src="prototype.jpg" alt="Pill Pulse automated dispenser prototype">
   </section>
 
   <section id="code">
     <h2>Arduino Code</h2>
-    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on distance readings from the HC-SR04 sensor.</p>
+    <p>The following Arduino code controls the system, lighting LEDs and activating the buzzer based on a countdown timer.</p>
 <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode()" 
               style="position:absolute; top:8px; right:8px; z-index:10;">
@@ -321,78 +321,87 @@
       <pre class="line-numbers">
  
   <code id="arduinoCode" class="language-cpp">
-// Collision Warning System with Distance Sensor (HC-SR04)
-// Author: Ana Rodrigues
-// Oct 2, 2025
-// Object is farther than 50cm: Green LED lights up
-// Object is closer than 50 cm, but more than 10cm away: Yellow LED lights, buzzer plays 300Hz tone
-// Object is closer than 10cm: Red LED lights up, buzzer plays 500Hz tone
+#include &lt;LiquidCrystal.h&gt;
+#include &lt;Stepper.h&gt;
 
-//LED pins
-const int greenLED = 2;
-const int yellowLED = 3;
-const int redLED = 4;
+// LCD pins: RS, E, D4, D5, D6, D7
 
-// Ultrasonic sensor pins
-const int trigPin = 9;
-const int echoPin = 10;
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+const int LED_PIN = 13;
+const int BUZZER_PIN = 10; // moved from 9
 
-// Passive buzzer pin
-const int buzzer = 11;
+// Stepper motor connections
+
+const int IN1 = 6;
+const int IN2 = 7;
+const int IN3 = 8;
+const int IN4 = 9;
+
+
+const int STEPS_PER_TURN = 2048; // property of the motor
+const int STEPS_TO_MOVE = 6789; // how far it moves each time
+
+Stepper motor(STEPS_PER_TURN, IN1, IN3, IN2, IN4);
 
 void setup() {
-  pinMode(greenLED, OUTPUT);
-  pinMode(yellowLED, OUTPUT);
-  pinMode(redLED, OUTPUT);
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  Serial.begin(9600);
+ pinMode(LED_PIN, OUTPUT);
+ pinMode(BUZZER_PIN, OUTPUT);
+ motor.setSpeed(10);
+ lcd.begin(16, 2);
 }
 
+
+
 void loop() {
-  // Measure distance
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
+ lcd.clear();
+ lcd.print("Countdown:");
 
-  long duration = pulseIn(echoPin, HIGH);
-  long distance = duration * 0.034 / 2;
+ for (int i = 3; i >= 0; i--) {
+  lcd.setCursor(0, 1);
+  lcd.print(i);
+  delay(1000);
+ }
 
-  Serial.print("Distance: ");
-  Serial.print(distance);
-  Serial.println(" cm");
-  
-  //Error in measurement:
-  if (distance <= 0)
-    return;
+ lcd.clear();
 
-  //Too close:
-  if (distance <= 10) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, LOW);
-    digitalWrite(redLED, HIGH);
-    tone(buzzer, 500); // Play 500Hz tone
-    return;
+ lcd.print("TIME TO TAKE YOUR MEDS!");
+
+ unsigned long alarmStart = millis();
+
+ for (int s = 0; s < STEPS_TO_MOVE; s++) {
+  motor.step(1);
+
+
+  if (millis() - alarmStart < 2000) {
+   if ((millis() / 150) % 2 == 0) {
+    digitalWrite(LED_PIN, HIGH);
+    tone(BUZZER_PIN, 1000);
+
+   } else {
+    digitalWrite(LED_PIN, LOW);
+    noTone(BUZZER_PIN);
+   }
+
+  } else {
+
+   digitalWrite(LED_PIN, LOW);
+
+   noTone(BUZZER_PIN);
+
   }
+ }
 
-  //Midrange:
-  if (distance <= 30) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, HIGH);
-    digitalWrite(redLED, LOW);
-    tone(buzzer, 300); // Play 300Hz tone
-    return;
-  }
 
-  //Normal status:
-  digitalWrite(greenLED, HIGH);
-  digitalWrite(yellowLED, LOW);
-  digitalWrite(redLED, LOW);
-  noTone(buzzer); // stop buzzer
 
-  delay(100);
+ digitalWrite(LED_PIN, LOW);
+ noTone(BUZZER_PIN);
+ digitalWrite(IN1, LOW);
+ digitalWrite(IN2, LOW);
+ digitalWrite(IN3, LOW);
+ digitalWrite(IN4, LOW);
+
+ delay(2000);
+
 }
     </code>
   </pre>
@@ -410,10 +419,14 @@ void loop() {
 
 
   <section id="conclusion">
-    <h2>Conclusion</h2>
-    <p>The system effectively demonstrates distance-based alerting using Arduino. It’s affordable, educational, and
-      sustainable through reusable components.</p>
-  </section>
+  <h2>Conclusion</h2>
+  <p>
+    The Pill Pulse Automated Dispenser successfully demonstrates how an accessible, Arduino-based embedded system can address medication non-adherence for elderly patients and individuals managing chronic conditions. By combining a countdown timer displayed on a 16&times;2 LCD, synchronized audio-visual alerts via a piezo buzzer and red status LED, and automated dispensing driven by a 28BYJ-48 stepper motor, the prototype reliably notifies users when a dose is due and delivers medication on schedule.
+  </p>
+  <p>
+    Built with modular, reusable components including solderless breadboards, an Arduino Uno, and low-cost structural materials the system remains affordable (under $82 CAD), educational, and sustainable. Ultimately, this prototype validates a practical, low-cost approach to supporting UN Sustainable Development Goal 3 (Good Health and Well-Being) while establishing a solid hardware and software foundation for future enhancements such as a 4&times;4 matrix keypad for local user scheduling and remote caregiver monitoring.
+  </p>
+</section>
 
  <section id="references">
   <h2>References</h2>
